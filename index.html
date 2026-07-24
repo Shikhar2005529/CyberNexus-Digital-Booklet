@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyber Nexus - The Ultimate Cybersecurity Knowledge Hub</title>
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: #111827;
+      --accent-green: #00ff66;
+      --accent-blue: #00d8ff;
+      --accent-red: #ff4d4d;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: rgba(10, 14, 23, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .logo-text span {
+      color: var(--accent-green);
+    }
+
+    .user-profile {
+      display: none;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-badge {
+      color: var(--accent-green);
+      font-size: 0.9rem;
+      border: 1px solid var(--accent-green);
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(0, 255, 102, 0.05);
+    }
+
+    .btn-logout {
+      background: transparent;
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    /* Auth Overlay Container */
+    #auth-overlay {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 2rem;
+      background: radial-gradient(circle at center, #111827 0%, #0a0e17 100%);
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.15);
+      position: relative;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-header h2 {
+      color: #fff;
+      font-size: 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--accent-green);
+      border-bottom-color: var(--accent-green);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      border: none;
+      padding: 0.9rem;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-submit:hover {
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content */
+    #booklet-content {
+      display: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--accent-blue);
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-card h2 {
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-card h3 {
+      color: var(--accent-blue);
+      margin: 1rem 0 0.5rem 0;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-tool {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .grid-tool h4 {
+      color: var(--accent-green);
+    }
+
+    .quiz-option {
+      display: block;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border 0.2s;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .glossary-term {
+      font-weight: bold;
+      color: var(--accent-blue);
+    }
+
+    .qr-placeholder {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    /* Badge Button Design */
+    .cert-badge-btn {
+      display: inline-block;
+      background: rgba(0, 216, 255, 0.1);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue) !important;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      margin-left: 10px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .cert-badge-btn:hover {
+      background: var(--accent-blue);
+      color: var(--bg-dark) !important;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: #05070d;
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 1rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+<style>
+    /* ==========================================
+   EXCLUSIVE CERTIFICATE PRINT ENGINE
+   ========================================== */
+@media print {
+  /* 1. Hide the entire HTML document body */
+  body {
+    background: #030814 !important;
+    visibility: hidden !important;
+  }
+
+  /* 2. Hide all page sections, headers, and footers */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* 3. Make ONLY the certificate and its children visible */
+  #certificate-box, 
+  #certificate-box * {
+    visibility: visible !important;
+  }
+
+  /* 4. Position certificate cleanly on printable page */
+  #certificate-box {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 2.5rem !important;
+    box-sizing: border-box !important;
+    background: #030814 !important;
+    color: #ffffff !important;
+    border: 4px double #00ff66 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* 5. Hide buttons from physical print/PDF output */
+  .no-print, 
+  .no-print * {
+    display: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-container">
+        <div class="logo-icon"></div>
+        <div class="logo-text">CYBER <span>NEXUS</span></div>
+      </div>
+      <div class="user-profile" id="user-profile">
+        <span class="user-badge" id="user-display-name">User</span>
+        <button class="btn-logout" onclick="logout()">Lock & Exit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Registration / Login Authentication Screen -->
+  <div id="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-container" style="justify-content: center; margin-bottom: 0.5rem;">
+          <div class="logo-icon"></div>
+        </div>
+        <h2>Access Portal</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Register or log in to access the Cyber Nexus Booklet</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('signup')">Register</button>
+        <button class="tab-btn" onclick="switchTab('login')">Sign In</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" class="auth-form active" onsubmit="handleAuth(event, 'signup')">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" required placeholder="Alex Mercer">
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" required placeholder="shikhar@cybernexus.io">
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="signup-role">Role / Background</label>
+          <select id="signup-role">
+            <option value="Student">Student / Beginner</option>
+            <option value="Security Professional">Security Professional</option>
+            <option value="Ethical Hacker">Ethical Hacker</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Create Account & Access</button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleAuth(event, 'login')">
+        <div class="form-group">
+          <label for="login-email">Registered Email</label>
+          <input type="email" id="login-email" required placeholder="shikhar@cybernexus.io">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="form-submit">Authenticate & Access</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Booklet Content -->
+  <div id="booklet-content">
+    <div class="container">
+
+      <!-- Hero Banner -->
+      <div class="hero">
+        <h1>CYBER NEXUS</h1>
+        <p class="tagline">LEARN • SECURE • DEFEND</p>
+        <p style="color: var(--text-muted);">The Ultimate Cybersecurity Knowledge Hub Digital Booklet</p>
+      </div>
+
+      <!-- Section 1: Welcome, Profile, Certifications & Projects -->
+      <section class="section-card">
+        <h2>1. Welcome & Author Credentials</h2>
+        
+        <div style="background: rgba(0, 255, 102, 0.03); border-left: 4px solid var(--accent-green); padding: 1.2rem; border-radius: 6px; margin-bottom: 1.5rem;">
+          <h3 style="margin-top: 0; color: #fff;">Aspiring Cybersecurity Professional</h3>
+          <p style="margin-bottom: 0.5rem;">I’m Shikhar Saxena — a cybersecurity enthusiast driven by curiosity to understand how systems break and how to make them unbreakable..</p>
+        </div>
+
+        <h3>Verified Certifications</h3>
+        <ul style="list-style: none; margin-left: 0;">
+          <li style="margin-bottom: 0.8rem;">
+            🛡️ <strong>AWS Cloud Practitioner Essentials Certified</strong>
+            <a href="https://fsp-assessment-certificates.s3.ap-southeast-1.amazonaws.com/%27/s3/buckets/fsp-assessment-certificates%27/Shikhar%2BSaxena_162198606.pdf" target="_blank" class="cert-badge-btn">📜 View Badge</a>
+          </li>
+          <li style="margin-bottom: 0.8rem;">
+            🛡️ <strong>Cisco Certified</strong>
+            <a href="https://www.credly.com/badges/1480102f-1020-4a2a-9517-deafe91e2625/public_url" target="_blank" class="cert-badge-btn">📜 View Badge</a>
+          </li>
+          <li style="margin-bottom: 0.8rem;">
+            🛡️ <strong>ICIP Certified (Industrial Cybersecurity Practitioner)</strong> — OPSWAT Academy
+            <a href="https://www.credly.com/badges/6dff77d0-cdfb-42cb-8f5a-94012c858cfb/public_url" target="_blank" class="cert-badge-btn">📜 View Badge</a>
+          </li>
+          <li style="margin-bottom: 0.8rem;">
+            🛡️ <strong>IBM Cybersecurity Fundamentals Certified</strong>
+            <a href="https://www.credly.com/badges/160022f9-813d-4417-ab46-c3b95a0dd4a4/public_url" target="_blank" class="cert-badge-btn">📜 View Badge</a>
+          </li>
+        </ul>
+
+        <h3 style="margin-top: 2rem;">Technical Projects & Implementations</h3>
+        
+        <div class="grid-tool">
+          <h4 style="color: var(--accent-blue);">1. Cyber Nexus — Cybersecurity Knowledge Hub Portal</h4>
+          <p><strong>Tech Stack:</strong> HTML5, CSS3, JavaScript (ES6+), LocalStorage Session Management</p>
+          <p>Built a responsive digital security hub featuring access control, interactive knowledge checks, user registration flows, and structured educational sections.</p>
+        </div>
+
+        <div class="grid-tool">
+          <h4 style="color: var(--accent-blue);">2. Network Traffic & Packet Analysis Lab</h4>
+          <p><strong>Tech Stack:</strong> Wireshark, Nmap, Kali Linux</p>
+          <p>Analyzed network protocol captures and performed vulnerability scanning to identify open ports, insecure channels, and threat signatures.</p>
+        </div>
+
+        <div class="grid-tool">
+          <h4 style="color: var(--accent-blue);">3. AWS Cloud Identity & Infrastructure Hardening</h4>
+          <p><strong>Tech Stack:</strong> AWS IAM, CloudTrail, Security Baselines</p>
+          <p>Configured IAM least-privilege policies, enforced Multi-Factor Authentication (MFA), and configured audit logging for secure cloud infrastructure.</p>
+        </div>
+      </section>
+
+<!-- Section: About Cyber Nexus -->
+      <section class="section-card">
+        <h2>About Cyber Nexus</h2>
+        <p><strong>Cyber Nexus</strong> is an interactive, centralized cybersecurity knowledge platform designed to simplify complex security concepts, foster digital safety awareness, and provide structured learning pathways for tech enthusiasts and security professionals alike.</p>
+
+        <h3 style="margin-top: 1.5rem;">Core Mission & Philosophy</h3>
+        <p>In an increasingly interconnected digital world, security is no longer just an IT responsibility—it is a necessity for everyone. Cyber Nexus bridges the gap between theoretical security fundamentals and real-world defensive applications through clear, accessible, and structured insights.</p>
+
+        <h3 style="margin-top: 1.5rem;">Key Features & Highlights</h3>
+        <div class="grid-2">
+          <div class="grid-tool">
+            <h4>🔐 Authentication & Access Control</h4>
+            <p>Integrated session management with client-side user registration, login authentication, and dynamic user profiling.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>🌐 360° Threat & Defense Knowledge</h4>
+            <p>Covers fundamental principles (CIA Triad), malware threats, social engineering, password attacks, network security, and OWASP web vulnerabilities.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>🛠️ Practical Tooling & Hands-on Concepts</h4>
+            <p>Provides actionable guides on industry-standard tools like Nmap, Wireshark, Burp Suite, Metasploit, and Kali Linux utilities.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>🚀 Next-Gen Security Focus</h4>
+            <p>Explores modern security domains including Cloud Infrastructure (AWS/Azure), Industrial Cybersecurity (ICIP/OPSWAT), Digital Forensics, and AI in Cybersecurity.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.5rem;">Who is Cyber Nexus for?</h3>
+        <ul>
+          <li><strong>Beginners & Students:</strong> Build a rock-solid foundation in cybersecurity and computer networking.</li>
+          <li><strong>Security Enthusiasts & Ethical Hackers:</strong> Learn attack vectors, defense mechanisms, and penetration testing lifecycles.</li>
+          <li><strong>IT Professionals:</strong> Reference quick checklists, identity hardening strategies, and incident response frameworks.</li>
+        </ul>
+      </section>
+
+      <!-- Section 2: What is Cybersecurity? -->
+      <section class="section-card">
+        <h2>2. What is Cybersecurity?</h2>
+        <p>Cybersecurity is the practice of protecting systems, networks, devices, and data from digital attacks, unauthorized access, or damage.</p>
+        
+        <h3>Core Principles & Concepts</h3>
+        <ul>
+          <li><strong>CIA Triad:</strong>
+            <ul>
+              <li><em>Confidentiality:</em> Ensuring sensitive data is accessed only by authorized users.</li>
+              <li><em>Integrity:</em> Guarding data against unauthorized modification or deletion.</li>
+              <li><em>Availability:</em> Ensuring systems and data are accessible when needed.</li>
+            </ul>
+          </li>
+          <li><strong>Authentication:</strong> Verifying the identity of a user or system (e.g., passwords, biometrics).</li>
+          <li><strong>Authorization:</strong> Granting permissions to access specific resources based on identity.</li>
+          <li><strong>Non-Repudiation:</strong> Ensuring that an action or transaction cannot be denied by the party who performed it.</li>
+          <li><strong>Data Privacy:</strong> Handling personal data responsibly in compliance with regulations.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Cyber Threat Landscape -->
+      <section class="section-card">
+        <h2>3. Cyber Threat Landscape</h2>
+        <p>Understanding common malware types, warning signs, and prevention techniques.</p>
+
+        <div class="grid-tool">
+          <h4>Malware Types</h4>
+          <ul>
+            <li><strong>Virus:</strong> Self-replicating code that attaches to clean files.</li>
+            <li><strong>Worm:</strong> Standalone malware that spreads automatically across networks.</li>
+            <li><strong>Trojan Horse:</strong> Disguises itself as legitimate software to deceive users.</li>
+            <li><strong>Spyware & Adware:</strong> Secretly tracks activity or serves unwanted ads.</li>
+            <li><strong>Ransomware:</strong> Encrypts files and demands payment for the decryption key.</li>
+            <li><strong>Rootkits, Botnets & Keyloggers:</strong> Gain administrative control, form infected networks, or log keystrokes.</li>
+            <li><strong>Fileless Malware:</strong> Runs in system memory (RAM) to evade traditional disk scanning.</li>
+          </ul>
+        </div>
+
+        <p><strong>Warning Signs:</strong> System slowdowns, unexpected pop-ups, modified files, unprompted network traffic.</p>
+        <p><strong>Prevention:</strong> Use updated antivirus, patch systems regularly, apply the principle of least privilege.</p>
+      </section>
+
+      <!-- Section 4: Social Engineering -->
+      <section class="section-card">
+        <h2>4. Social Engineering</h2>
+        <p>Social engineering manipulates human psychology rather than technical flaws.</p>
+        <ul>
+          <li><strong>Phishing:</strong> Generic fraudulent emails requesting sensitive information.</li>
+          <li><strong>Spear Phishing & Whaling:</strong> Targeted phishing aimed at specific individuals or high-level executives.</li>
+          <li><strong>Smishing & Vishing:</strong> Phishing carried out via SMS text messages or voice calls.</li>
+          <li><strong>Baiting & Tailgating:</strong> Enticing targets with physical/digital items or following authorized staff into secure areas.</li>
+          <li><strong>Deepfake Scams & BEC:</strong> AI-generated media manipulation and Business Email Compromise targeting financial transfers.</li>
+        </ul>
+        <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 6px; border-left: 3px solid var(--accent-green);">
+          <strong>Prevention Checklist:</strong> Always verify sender addresses, avoid clicking untrusted links, enforce out-of-band verification for financial requests, and report suspicious communication.
+        </div>
+      </section>
+
+      <!-- Section 5: Password & Identity Security & Password Attacks -->
+      <section class="section-card">
+        <h2>5. Password Security & Password Attacks</h2>
+        <p>Password security is the first line of defense in identity management. However, attackers employ various technical methods to compromise credentials.</p>
+
+        <h3>Key Defensive Concepts</h3>
+        <ul>
+          <li><strong>Passphrases:</strong> Long strings of random words (e.g., <code>correct-horse-battery-staple</code>) offering high entropy and easy memorization.</li>
+          <li><strong>Multi-Factor Authentication (MFA):</strong> Combines something you know (password), something you have (authenticator app), and something you are (biometrics).</li>
+          <li><strong>Password Managers:</strong> Encrypted vaults used to generate and store unique, complex passwords for every account.</li>
+          <li><strong>Salting & Hashing:</strong> Securely storing passwords by adding a unique random value (salt) before running them through a cryptographic hashing function (e.g., Argon2, Bcrypt).</li>
+        </ul>
+
+        <h3 style="margin-top: 1.5rem;">Common Types of Password Attacks</h3>
+        
+        <div class="grid-2">
+          <div class="grid-tool">
+            <h4>1. Brute Force Attack</h4>
+            <p>An automated method where an attacker systematically checks every possible combination of characters until the correct password is found.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>2. Dictionary Attack</h4>
+            <p>Uses a pre-compiled list of common words, phrases, and previously leaked passwords (a dictionary list) instead of searching all random character combinations.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>3. Credential Stuffing</h4>
+            <p>Automated injection of stolen username and password pairs obtained from a data breach into other websites, taking advantage of password reuse across multiple platforms.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>4. Password Spraying</h4>
+            <p>Attempting a few extremely common passwords (e.g., <code>Password123!</code>) against a large list of user accounts to avoid triggering account lockout policies.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>5. Rainbow Table Attack</h4>
+            <p>Using precomputed lookup tables ("rainbow tables") of plaintext passwords and their corresponding cryptographic hashes to reverse hash values rapidly.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>6. Keylogging / Spyware</h4>
+            <p>Malicious software or hardware installed on the target machine that covertly logs every keystroke made by the user, including login credentials.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>7. Man-in-the-Middle (MitM) & Network Sniffing</h4>
+            <p>Intercepting unencrypted network traffic (e.g., over insecure public Wi-Fi) to capture passwords transmitted in plain text.</p>
+          </div>
+
+          <div class="grid-tool">
+            <h4>8. Shoulder Surfing & Social Engineering</h4>
+            <p>Observing a target visually while they type their password or tricking them via phishing pages to enter credentials on a fake portal.</p>
+          </div>
+        </div>
+
+        <div style="background: rgba(0, 216, 255, 0.05); border-left: 4px solid var(--accent-blue); padding: 1rem; border-radius: 6px; margin-top: 1.5rem;">
+          <strong>Defensive Summary:</strong> To mitigate password attacks, enforce Multi-Factor Authentication (MFA), implement account lockout mechanisms, apply rate limiting on login endpoints, and mandate unique, complex passwords.
+        </div>
+<!-- Interactive Password Checker -->
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--accent-blue); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+          <h3 style="margin-top: 0;">🛠️ Interactive Password Tester</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Test your password strength in real-time (evaluated locally in your browser):</p>
+          
+          <div class="form-group">
+            <input type="password" id="test-password" placeholder="Type a sample password to test..." oninput="checkPasswordStrength(this.value)">
+          </div>
+
+          <div style="background: var(--bg-dark); height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+            <div id="strength-bar" style="width: 0%; height: 100%; transition: all 0.3s ease; background: var(--accent-red);"></div>
+          </div>
+          <p id="strength-text" style="font-size: 0.85rem; font-weight: bold; color: var(--accent-red);">Strength: Very Weak</p>
+        </div>
+      </section>
+
+      <!-- Section 6: Network Security -->
+      <section class="section-card">
+        <h2>6. Network Security</h2>
+        <p>Defense mechanisms for securing data in transit and managing corporate perimeter networks:</p>
+        <ul>
+          <li><strong>Firewalls:</strong> Filter incoming and outgoing traffic based on defined security rules.</li>
+          <li><strong>VPN (Virtual Private Network):</strong> Encrypts network traffic over public internet connections.</li>
+          <li><strong>IDS / IPS:</strong> Intrusion Detection Systems (alert) and Intrusion Prevention Systems (block).</li>
+          <li><strong>Network Segmentation:</strong> Dividing networks into subnets to limit lateral malware movement.</li>
+          <li><strong>Wi-Fi Security:</strong> Use WPA3 protocols and avoid open, unencrypted public networks.</li>
+        </ul>
+      </section>
+
+<!-- Section: Zero Trust Architecture -->
+      <section class="section-card">
+        <h2>Zero Trust Architecture (ZTA)</h2>
+        <p>Traditional network security relies on a perimeter defense model ("castle-and-moat"), assuming everything inside the network is safe. <strong>Zero Trust</strong> eliminates implicit trust regardless of location or network connection.</p>
+
+        <h3>Core Principles of Zero Trust</h3>
+        <ul style="margin-top: 0.5rem;">
+          <li><strong>Never Trust, Always Verify:</strong> Authenticate and authorize explicitly for every resource request, using all available data points (identity, location, device health, service).</li>
+          <li><strong>Least Privilege Access:</strong> Limit user access with Just-In-Time (JIT) and Just-Enough-Access (JEA) policies to minimize attack surfaces.</li>
+          <li><strong>Assume Breach:</strong> Minimize blast radius by segmenting networks, encrypting end-to-end analytics, and logging continuous visibility across the environment.</li>
+        </ul>
+
+        <div style="background: rgba(0, 216, 255, 0.05); border-left: 4px solid var(--accent-blue); padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+          <strong>Key Component:</strong> Micro-segmentation divides network environments into isolated security zones to prevent lateral movement of attackers.
+        </div>
+      </section>
+
+      <!-- Section 7: Web Application Security -->
+      <section class="section-card">
+        <h2>7. Web Application Security</h2>
+        <p>Aligned with the OWASP Top 10 vulnerabilities:</p>
+        <ul>
+          <li><strong>SQL Injection (SQLi):</strong> Injecting malicious SQL commands into input fields to bypass controls.</li>
+          <li><strong>Cross-Site Scripting (XSS):</strong> Injecting scripts into web pages viewed by other users.</li>
+          <li><strong>CSRF:</strong> Tricking authenticated users into submitting unintended actions.</li>
+          <li><strong>IDOR:</strong> Accessing unauthorized resources by modifying object identifiers in requests.</li>
+        </ul>
+        <p><em>Defense: Input validation, parameterized queries, output encoding, and secure session management.</em></p>
+      </section>
+
+      <!-- Section 8: Ethical Hacking Lifecycle -->
+      <section class="section-card">
+        <h2>8. Ethical Hacking Lifecycle</h2>
+        <ol>
+          <li><strong>Reconnaissance:</strong> Gathering information on the target.</li>
+          <li><strong>Scanning & Enumeration:</strong> Identifying active hosts, open ports, and services.</li>
+          <li><strong>Vulnerability Assessment:</strong> Locating system weaknesses.</li>
+          <li><strong>Exploitation:</strong> Safely gaining initial access.</li>
+          <li><strong>Privilege Escalation:</strong> Elevating access permissions.</li>
+          <li><strong>Post-Exploitation & Reporting:</strong> Documenting findings and remediation steps.</li>
+        </ol>
+        <p style="margin-top: 1rem; color: #ff5555;"><strong>Note:</strong> Always obtain explicit written authorization before testing any system.</p>
+      </section>
+
+      <!-- Section 9: Security Tools -->
+      <section class="section-card">
+        <h2>9. Kali Linux & Essential Tools</h2>
+        <div class="grid-2">
+          <div class="grid-tool">
+            <h4>Nmap</h4>
+            <p><strong>Purpose:</strong> Network discovery & port scanning.</p>
+            <p><code>nmap -sV -sC target_ip</code></p>
+          </div>
+          <div class="grid-tool">
+            <h4>Wireshark</h4>
+            <p><strong>Purpose:</strong> Packet capture and network traffic analysis.</p>
+          </div>
+          <div class="grid-tool">
+            <h4>Burp Suite</h4>
+            <p><strong>Purpose:</strong> Intercepting web proxy for web application testing.</p>
+          </div>
+          <div class="grid-tool">
+            <h4>Metasploit</h4>
+            <p><strong>Purpose:</strong> Exploitation framework for vulnerability testing.</p>
+          </div>
+        </div>
+<!-- Mini Security Terminal -->
+        <div style="background: #050811; border: 1px solid var(--accent-green); border-radius: 8px; padding: 1rem; font-family: monospace; margin-top: 2rem;">
+          <div style="color: var(--accent-green); margin-bottom: 0.5rem; font-weight: bold;">[Cyber Nexus Terminal v1.0 - Type 'help' for commands]</div>
+          <div id="terminal-output" style="max-height: 150px; overflow-y: auto; font-size: 0.85rem; color: #a7f3d0; margin-bottom: 0.5rem; white-space: pre-line;">nexus@security-hub:~$ Welcome to Cyber Nexus Shell.</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span style="color: var(--accent-green);">$</span>
+            <input type="text" id="terminal-input" style="background: transparent; border: none; outline: none; color: #fff; font-family: monospace; width: 100%; font-size: 0.9rem;" placeholder="Try commands: nmap, whoami, help, clear..." onkeydown="handleTerminalCommand(event)">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: Digital Forensics -->
+      <section class="section-card">
+        <h2>10. Digital Forensics</h2>
+        <p>Preserving, identifying, extracting, and documenting computer evidence.</p>
+        <ul>
+          <li><strong>Chain of Custody:</strong> Detailed documentation tracking evidence collection, handling, and transfer.</li>
+          <li><strong>Disk Imaging:</strong> Creating bit-stream copies of drives (using tools like FTK Imager).</li>
+          <li><strong>Memory Forensics:</strong> Analyzing volatility/RAM to capture ephemeral artifacts.</li>
+          <li><strong>Key Tools:</strong> Autopsy, FTK Imager, Volatility Framework.</li>
+        </ul>
+      </section>
+
+      <!-- Section 11: Threat Intelligence -->
+      <section class="section-card">
+        <h2>11. Threat Intelligence</h2>
+        <p>Analyzing context, mechanisms, and indicators regarding emerging threats.</p>
+        <ul>
+          <li><strong>IOCs:</strong> Indicators of Compromise (IPs, domain names, file hashes).</li>
+          <li><strong>Frameworks:</strong> MITRE ATT&CK Framework and the Cyber Kill Chain.</li>
+          <li><strong>Pyramid of Pain:</strong> Categorizes indicators by the difficulty level for attackers when defenders block them.</li>
+        </ul>
+      </section>
+
+      <!-- Section 12: Cloud Security -->
+      <section class="section-card">
+        <h2>12. Cloud Security</h2>
+        <p>Securing infrastructure across AWS, Microsoft Azure, and Google Cloud Platform (GCP).</p>
+        <ul>
+          <li><strong>Shared Responsibility Model:</strong> Cloud providers secure the infrastructure; clients secure their data, identities, and configurations.</li>
+          <li><strong>IAM:</strong> Restricting identity permissions using the Principle of Least Privilege.</li>
+        </ul>
+      </section>
+
+      <!-- Section 13: AI in Cybersecurity -->
+      <section class="section-card">
+        <h2>13. AI in Cybersecurity</h2>
+        <p><strong>Defensive AI:</strong> Rapid anomaly detection, automated triage, and malware classification.</p>
+        <p><strong>Offensive Risks:</strong> Automated phishing generation, evasive malware, and realistic deepfakes.</p>
+      </section>
+
+      <!-- Section 14: Incident Response -->
+      <section class="section-card">
+        <h2>14. Incident Response Lifecycle</h2>
+        <p>Following the NIST Incident Response Framework:</p>
+        <p><strong>1. Preparation</strong> &rarr; <strong>2. Detection & Analysis</strong> &rarr; <strong>3. Containment, Eradication & Recovery</strong> &rarr; <strong>4. Post-Incident Activity (Lessons Learned)</strong></p>
+      </section>
+
+      <!-- Section 15: Careers & Certifications -->
+      <section class="section-card">
+        <h2>15. Careers & Certifications</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Career Paths</h3>
+            <ul>
+              <li>SOC Analyst</li>
+              <li>Penetration Tester</li>
+              <li>Security Engineer</li>
+              <li>Threat Hunter</li>
+              <li>DFIR Specialist</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <ul>
+              <li>CompTIA Security+</li>
+              <li>eJPT / PNPT</li>
+              <li>Certified Ethical Hacker (CEH)</li>
+              <li>OSCP</li>
+              <li>CISSP</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 16: Best Practices -->
+      <section class="section-card">
+        <h2>16. Quick Security Checklist</h2>
+        <ul>
+          <li>&#9745; Keep operating systems and software updated.</li>
+          <li>&#9745; Enable Multi-Factor Authentication everywhere.</li>
+          <li>&#9745; Verify URLs and senders before clicking links.</li>
+          <li>&#9745; Maintain offline, encrypted data backups.</li>
+        </ul>
+      </section>
+
+      <!-- Section 17: Glossary -->
+      <section class="section-card">
+        <h2>17. Cybersecurity Glossary (A–Z)</h2>
+        <p><span class="glossary-term">Authentication:</span> Verifying identity claims.</p>
+        <p><span class="glossary-term">Botnet:</span> A network of compromised devices controlled remotely.</p>
+        <p><span class="glossary-term">Encryption:</span> Converting plaintext into ciphertext using an algorithm and key.</p>
+        <p><span class="glossary-term">Firewall:</span> Network security system monitoring incoming and outgoing traffic.</p>
+        <p><span class="glossary-term">Zero-Day:</span> A vulnerability unknown to the software vendor with no available patch.</p>
+      </section>
+
+      <!-- Section 18: Resources & QR Codes -->
+      <section class="section-card">
+        <h2>18. Recommended Learning Resources</h2>
+        <ul>
+          <li><a href="https://owasp.org" target="_blank">OWASP Foundation</a></li>
+          <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+          <li><a href="https://tryhackme.com" target="_blank">TryHackMe</a></li>
+          <li><a href="https://www.hackthebox.com" target="_blank">Hack The Box</a></li>
+        </ul>
+        <p style="margin-top: 1rem;"><strong>Scan to Visit Resource Hub:</strong></p>
+        <div class="qr-placeholder">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <path d="M0,0 h100 v100 h-100 z" fill="#fff"/>
+            <path d="M10,10 h30 v30 h-30 z M15,15 h20 v20 h-20 z M60,10 h30 v30 h-30 z M65,15 h20 v20 h-20 z M10,60 h30 v30 h-30 z M15,65 h20 v20 h-20 z M45,45 h10 v10 h-10 z M60,60 h10 v10 h-10 z M80,80 h10 v10 h-10 z" fill="#000"/>
+          </svg>
+        </div>
+      </section>
+
+<!-- Section: Summary of Cyber Nexus -->
+      <section class="section-card">
+        <h2>Summary of Cyber Nexus</h2>
+        <p><strong>Cyber Nexus</strong> serves as an all-in-one digital knowledge portal designed to bridge the gap between foundational cybersecurity awareness and practical defensive techniques.</p>
+        
+        <h3>Core Objectives & Takeaways</h3>
+        <ul>
+          <li><strong>Comprehensive Coverage:</strong> Explores essential domains including the CIA Triad, Threat Intelligence, Web Application Vulnerabilities (OWASP Top 10), and Cloud Security.</li>
+          <li><strong>Practical Security Insights:</strong> Highlights real-world defensive methodologies, password attack vectors, social engineering awareness, and identity management best practices.</li>
+          <li><strong>Hands-on Tooling:</strong> Offers practical exposure to industry-standard tools like Nmap, Wireshark, Burp Suite, and Metasploit.</li>
+          <li><strong>Structured Career Pathway:</strong> Features guidance on industry certifications (CompTIA, CISSP, OSCP) and practical project implementations to build job-ready skills.</li>
+        </ul>
+
+        <div style="background: rgba(0, 255, 102, 0.05); border-left: 4px solid var(--accent-green); padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+          <strong>Final Takeaway:</strong> Security is an ongoing process of continuous learning, proactive defense, and staying vigilant against evolving digital threats.
+        </div>
+      </section>
+
+      <!-- Section 19: Interactive Quiz -->
+      <section class="section-card">
+        <h2>19. Cyber Knowledge Quiz</h2>
+        <div id="quiz-container">
+          <p><strong>Q1: What principle of the CIA triad is compromised when a system suffers a Ransomware attack that locks access to data?</strong></p>
+          <div class="quiz-option" onclick="checkAnswer(this, false)">A) Confidentiality</div>
+          <div class="quiz-option" onclick="checkAnswer(this, false)">B) Integrity</div>
+          <div class="quiz-option" onclick="checkAnswer(this, true)">C) Availability</div>
+          <div id="quiz-feedback" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+<!-- Question 2: Password Attacks -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q2: An attacker uses stolen password pairs from a previous breach to gain unauthorized access to multiple unrelated platforms. Which attack is this?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q2-feedback', 'Incorrect. Brute force tries random character combinations.')">A) Brute Force Attack</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q2-feedback', 'Correct! Credential stuffing exploits password reuse across multiple sites.')">B) Credential Stuffing</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q2-feedback', 'Incorrect. Password spraying tests a few common passwords across many accounts.')">C) Password Spraying</div>
+            <div id="q2-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 3: Password Attacks -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q3: What defense technique involves adding a unique random value to a password before running it through a cryptographic hash function?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q3-feedback', 'Incorrect. Rate limiting limits the number of login attempts.')">A) Rate Limiting</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q3-feedback', 'Correct! Salting prevents rainbow table attacks by making each stored hash unique.')">B) Salting</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q3-feedback', 'Incorrect. Multi-Factor Authentication requires additional identity factors.')">C) Multi-Factor Authentication</div>
+            <div id="q3-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 4: Zero Trust Architecture -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q4: Which core principle is central to the Zero Trust Architecture model?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q4-feedback', 'Incorrect. Trusting internal traffic belongs to the legacy perimeter model.')">A) Implicitly trust all devices connected to the internal corporate network</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q4-feedback', 'Correct! Zero Trust assumes breach and requires continuous verification regardless of network location.')">B) Never Trust, Always Verify</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q4-feedback', 'Incorrect. Zero Trust minimizes blast radius using micro-segmentation.')">C) Disable network micro-segmentation</div>
+            <div id="q4-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 5: Security Tools & Port Scanning -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q5: Which CLI tool is primarily used for network discovery, service identification, and open port scanning?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q5-feedback', 'Incorrect. Burp Suite is an intercepting web proxy.')">A) Burp Suite</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q5-feedback', 'Incorrect. Wireshark is used for graphical packet capture and analysis.')">B) Wireshark</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q5-feedback', 'Correct! Nmap (Network Mapper) is the standard tool for port scanning and host discovery.')">C) Nmap</div>
+            <div id="q5-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+<!-- Question 6: Web Application Security (OWASP) -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q6: Which web application vulnerability allows an attacker to inject malicious database commands via unsanitized user input?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q6-feedback', 'Correct! SQL Injection (SQLi) occurs when untrusted input alters database queries.')">A) SQL Injection (SQLi)</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q6-feedback', 'Incorrect. XSS involves injecting malicious client-side scripts into web pages.')">B) Cross-Site Scripting (XSS)</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q6-feedback', 'Incorrect. CSRF tricks authenticated users into sending unwanted HTTP requests.')">C) Cross-Site Request Forgery (CSRF)</div>
+            <div id="q6-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 7: Cloud Security -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q7: Under the Cloud Shared Responsibility Model, who is primarily responsible for securing customer data, user access identities, and IAM policies?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q7-feedback', 'Incorrect. The cloud provider only secures physical datacenters and underlying infrastructure.')">A) The Cloud Service Provider (e.g., AWS, Azure)</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q7-feedback', 'Correct! The customer is always responsible for securing their own data, applications, and access permissions.')">B) The Customer / Cloud Subscriber</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q7-feedback', 'Incorrect. Security hardware is managed by the cloud provider, but data access remains the customer responsibility.')">C) Hardware Manufacturers</div>
+            <div id="q7-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 8: Incident Response -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q8: What is the primary objective of the "Containment" phase in the NIST Incident Response Framework?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q8-feedback', 'Incorrect. Documenting lessons learned happens in the post-incident phase.')">A) Documenting final post-incident lessons learned</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q8-feedback', 'Correct! Containment isolates compromised systems to prevent the incident from spreading further.')">B) Preventing the attack from spreading and limiting damage</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q8-feedback', 'Incorrect. Initial threat identification occurs in the Detection & Analysis phase.')">C) Identifying whether a system breach has occurred for the first time</div>
+            <div id="q8-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+
+          <!-- Question 9: Digital Forensics -->
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <p><strong>Q9: Why is volatile memory (RAM) analyzed during an incident response investigation before pulling the physical power cord?</strong></p>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, true, 'q9-feedback', 'Correct! RAM is volatile—powering off the machine permanently wipes running processes, network connections, and encryption keys.')">A) Powering off wipes RAM, destroying running processes, active connections, and temporary keys</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q9-feedback', 'Incorrect. Hard drive data remains stored even when power is cut off.')">B) Hard drive data is deleted if the machine loses power unexpectedly</div>
+            <div class="quiz-option" onclick="checkAnswerMulti(this, false, 'q9-feedback', 'Incorrect. RAM analysis captures live memory artifacts, not network bandwidth logs.')">C) RAM stores physical network cable traffic speeds</div>
+            <div id="q9-feedback" style="margin-top:8px; font-weight:bold;"></div>
+          </div>
+      </section>
+
+<!-- Section 20: Interactive Labs & Advanced Tools -->
+      <section class="section-card">
+        <h2>20. Interactive Security Labs & Tools</h2>
+
+       <!-- Feature 1: Certificate Generator -->
+        <div style="background: rgba(0, 255, 102, 0.03); border: 1px solid var(--accent-green); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+          <h3>📜 Cyber Nexus Completion Certificate</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Generate your official personalized certificate of completion once you are ready!</p>
+          
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 0.5rem;">
+            <button class="tab-btn active" onclick="generateCertificate()">Generate My Certificate</button>
+            <button class="tab-btn" onclick="resetCertificate()" style="border-color: var(--border-color); color: var(--text-muted);">Reset Certificate</button>
+          </div>
+          
+          <!-- Certificate Design Box -->
+          <div id="certificate-box" class="cert-print-area" style="display: none; margin-top: 1.5rem; border: 3px solid var(--accent-green); padding: 2.5rem; text-align: center; background: #030814; box-shadow: 0 0 25px rgba(0, 255, 102, 0.15); border-radius: 10px; position: relative; overflow: hidden;">
+            
+            <!-- Cyber Nexus Branding / Logo -->
+            <div style="font-size: 2.2rem; font-weight: 800; letter-spacing: 3px; color: var(--accent-blue); margin-bottom: 0.5rem; text-transform: uppercase;">
+              ⚡ CYBER NEXUS ⚡
+            </div>
+            <div style="font-size: 0.8rem; letter-spacing: 4px; color: var(--accent-green); text-transform: uppercase; margin-bottom: 1.5rem;">
+              Cybersecurity Knowledge & Defense Platform
+            </div>
+
+            <hr style="border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-green), transparent); margin-bottom: 1.5rem;">
+
+            <h1 style="color: #ffffff; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 0.5rem;">CERTIFICATE OF COMPLETION</h1>
+            <p style="letter-spacing: 2px; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">This certificate is proudly awarded to</p>
+            
+            <h2 id="cert-user-name" style="font-size: 2.4rem; color: var(--accent-green); font-family: 'Courier New', monospace; text-transform: uppercase; margin: 1.2rem 0; text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);">
+              [User Name]
+            </h2>
+
+            <p style="max-width: 650px; margin: 0 auto; line-height: 1.6; font-size: 0.95rem; color: #d1d5db;">
+              For successfully mastering the core modules of <strong>Cybersecurity Fundamentals, Password Security, Zero Trust Architecture, Web Application Security, and Incident Response Management</strong>.
+            </p>
+
+            <!-- Signatures & Verification Footer -->
+            <div style="margin-top: 3rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.5rem;">
+              
+              <!-- Verification Stamp -->
+              <div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">ISSUED BY</p>
+                <strong style="color: var(--accent-blue); font-size: 0.9rem;">Cyber Nexus Portal</strong>
+                <p style="font-size: 0.7rem; color: var(--accent-green); margin-top: 4px;">Status: Verified Analyst</p>
+              </div>
+
+              <!-- CEO Signature Section -->
+              <div style="text-align: right;">
+                <div style="font-family: 'Brush Script MT', cursive, 'Courier New', cursive; font-size: 1.8rem; color: var(--accent-blue); letter-spacing: 1px; margin-bottom: -5px; transform: rotate(-3deg);">
+                  Shikhar
+                </div>
+                <div style="width: 140px; height: 1px; background: var(--accent-blue); margin-left: auto; margin-bottom: 4px;"></div>
+                <strong style="font-size: 0.9rem; color: #ffffff;">Shikhar</strong>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">CEO & Founder, Cyber Nexus</p>
+              </div>
+
+            </div>
+
+            <!-- Download Button Inside Certificate -->
+            <div style="margin-top: 2rem;" class="no-print">
+              <button class="tab-btn active" onclick="downloadCertificate()" style="background: var(--accent-green); color: #000; font-weight: bold; padding: 0.6rem 1.5rem;">
+                📥 Download / Print Certificate
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Feature 2: Phishing Analyzer -->
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+          <h3>🎣 Live Phishing Email Analyzer</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Paste suspicious email content below to scan for common social engineering red flags:</p>
+          
+          <textarea id="phishing-input" rows="4" style="width: 100%; background: var(--bg-dark); color: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.8rem; font-family: inherit;" placeholder="e.g., URGENT: Your bank account will be suspended in 24 hours. Click http://bit.ly/fake to verify your password immediately!"></textarea>
+          
+          <div style="display: flex; gap: 10px; margin-top: 0.8rem; flex-wrap: wrap;">
+            <button class="tab-btn active" onclick="analyzePhishing()">Analyze Email Text</button>
+            <button class="tab-btn" onclick="resetPhishing()" style="border-color: var(--border-color); color: var(--text-muted);">Reset Analyzer</button>
+          </div>
+
+          <div id="phishing-result" style="margin-top: 1rem; font-size: 0.9rem;"></div>
+        </div>
+
+        <!-- Feature 3: Incident Response Simulator -->
+        <div style="background: rgba(0, 216, 255, 0.03); border: 1px solid var(--accent-blue); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+          <h3>🚨 Incident Response Simulator</h3>
+          <div id="scenario-box">
+            <p id="scenario-text"><strong>Scenario:</strong> You detect unusual outbound traffic from a database server containing encrypted user credentials. What is your immediate first response?</p>
+            <div class="quiz-option" onclick="handleScenario(1)">1. Immediately isolate the server network connection to stop data exfiltration.</div>
+            <div class="quiz-option" onclick="handleScenario(2)">2. Reboot the server immediately to wipe the active memory processes.</div>
+            <div class="quiz-option" onclick="handleScenario(3)">3. Pay the ransomware demand upfront before verifying system access.</div>
+          </div>
+          <div id="scenario-feedback" style="margin-top: 1rem; font-weight: bold;"></div>
+        </div>
+
+        <!-- Feature 4: Searchable Cybersecurity Glossary -->
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px;">
+          <h3>🔤 Cybersecurity Glossary & Quick Reference</h3>
+          <input type="text" id="glossary-search" placeholder="Type to search terms (e.g., Zero-Day, Ransomware, SOC, SIEM)..." oninput="searchGlossary(this.value)" style="width: 100%; padding: 0.8rem; background: var(--bg-dark); border: 1px solid var(--border-color); color: #fff; border-radius: 6px; margin-bottom: 1rem;">
+          
+          <div id="glossary-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+            <div class="glossary-item" style="border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 6px;">
+              <strong style="color: var(--accent-blue);">Zero-Day Exploit:</strong>
+              <p style="font-size: 0.85rem; margin-top: 0.3rem;">A vulnerability patched or exploited before the software vendor creates a security fix.</p>
+            </div>
+            <div class="glossary-item" style="border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 6px;">
+              <strong style="color: var(--accent-blue);">SIEM:</strong>
+              <p style="font-size: 0.85rem; margin-top: 0.3rem;">Security Information and Event Management tool used for aggregating and analyzing security logs.</p>
+            </div>
+            <div class="glossary-item" style="border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 6px;">
+              <strong style="color: var(--accent-blue);">SOC:</strong>
+              <p style="font-size: 0.85rem; margin-top: 0.3rem;">Security Operations Center—a centralized unit handling operational security monitoring.</p>
+            </div>
+            <div class="glossary-item" style="border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 6px;">
+              <strong style="color: var(--accent-blue);">Ransomware:</strong>
+              <p style="font-size: 0.85rem; margin-top: 0.3rem;">Malicious software that encrypts victim data and demands ransom payment for recovery keys.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section 21: Back Cover -->
+      <section class="section-card" style="text-align: center; border: 2px dashed var(--accent-green);">
+        <h2>20. Cyber Nexus - Back Cover</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+          <em>"Cybersecurity is a continuous journey of learning, vigilance, and responsibility. Every secure action strengthens our digital future."</em>
+        </p>
+        <div class="logo-container" style="justify-content: center; margin-bottom: 1rem;">
+          <div class="logo-icon"></div>
+          <div class="logo-text">CYBER <span>NEXUS</span></div>
+        </div>
+        <p>Contact: cybernexus.tec@gmail.com</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+          &copy; 2026 Cyber Nexus. All Rights Reserved.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Cyber Nexus Knowledge Hub. Designed for Security Awareness & Practice.</p>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+// 1. AUTHENTICATION & PORTAL LOGIC
+// ==========================================
+
+// Tab Switcher (Login / Register)
+function switchTab(type) {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const forms = document.querySelectorAll('.auth-form');
+
+  tabs.forEach(tab => tab.classList.remove('active'));
+  forms.forEach(form => form.classList.remove('active'));
+
+  if (type === 'signup') {
+    if(tabs[0]) tabs[0].classList.add('active');
+    const signupForm = document.getElementById('signup-form');
+    if(signupForm) signupForm.classList.add('active');
+  } else {
+    if(tabs[1]) tabs[1].classList.add('active');
+    const loginForm = document.getElementById('login-form');
+    if(loginForm) loginForm.classList.add('active');
+  }
+}
+
+// Handle Registration or Login Submission
+function handleAuth(event, type) {
+  event.preventDefault();
+
+  if (type === 'signup') {
+    const userName = document.getElementById('signup-name').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+
+    const userData = { name: userName, email: email, password: password };
+    localStorage.setItem('registered_user', JSON.stringify(userData));
+
+    alert("Account successfully created! Please sign in using your credentials.");
+    switchTab('login');
+    document.getElementById('login-email').value = email;
+
+  } else if (type === 'login') {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+
+    const savedUser = JSON.parse(localStorage.getItem('registered_user'));
+
+    if (!savedUser) {
+      alert("Account not found! Please register first.");
+      switchTab('signup');
+      return;
+    }
+
+    if (savedUser.email === email && savedUser.password === password) {
+      localStorage.setItem('cyber_nexus_session', JSON.stringify(savedUser));
+      grantAccess(savedUser.name);
+    } else {
+      alert("Invalid email or password! Please try again.");
+    }
+  }
+}
+
+// Grant access to content
+function grantAccess(userName) {
+  const authOverlay = document.getElementById('auth-overlay');
+  const bookletContent = document.getElementById('booklet-content');
+  const userProfile = document.getElementById('user-profile');
+  const userDisplayName = document.getElementById('user-display-name');
+
+  if (authOverlay) authOverlay.style.display = 'none';
+  if (bookletContent) bookletContent.style.display = 'block';
+  if (userProfile) userProfile.style.display = 'flex';
+  if (userDisplayName) userDisplayName.innerText = `👤 ${userName}`;
+  window.scrollTo(0, 0);
+}
+
+// Logout and lock content
+function logout() {
+  localStorage.removeItem('cyber_nexus_session');
+  const bookletContent = document.getElementById('booklet-content');
+  const userProfile = document.getElementById('user-profile');
+  const authOverlay = document.getElementById('auth-overlay');
+
+  if (bookletContent) bookletContent.style.display = 'none';
+  if (userProfile) userProfile.style.display = 'none';
+  if (authOverlay) authOverlay.style.display = 'flex';
+}
+
+// Maintain session on refresh
+window.onload = function() {
+  const activeSession = localStorage.getItem('cyber_nexus_session');
+  if (activeSession) {
+    const user = JSON.parse(activeSession);
+    grantAccess(user.name);
+  }
+};
+
+// ==========================================
+// 2. INTERACTIVE TOOLS & QUIZ LOGIC (FIXED)
+// ==========================================
+
+// Universal Quiz Feedback Logic (Q1 to Q9)
+function checkAnswerMulti(element, isCorrect, feedbackId, message) {
+  const parent = element.parentElement;
+  const options = parent.querySelectorAll('.quiz-option');
+
+  // Reset all options styling in this question block
+  options.forEach(opt => {
+    opt.style.borderColor = 'var(--border-color)';
+    opt.style.background = 'var(--bg-dark)';
+  });
+
+  const feedback = document.getElementById(feedbackId);
+
+  if (isCorrect) {
+    element.style.borderColor = 'var(--accent-green)';
+    element.style.background = 'rgba(0, 255, 102, 0.15)';
+    if (feedback) {
+      feedback.style.color = 'var(--accent-green)';
+      feedback.innerText = message;
+    }
+  } else {
+    element.style.borderColor = '#ff5555';
+    element.style.background = 'rgba(255, 85, 85, 0.15)';
+    if (feedback) {
+      feedback.style.color = '#ff5555';
+      feedback.innerText = message;
+    }
+  }
+}
+
+// Password Strength Evaluator Logic
+function checkPasswordStrength(password) {
+  const bar = document.getElementById('strength-bar');
+  const text = document.getElementById('strength-text');
+  if (!bar || !text) return;
+
+  let score = 0;
+
+  if (!password) {
+    bar.style.width = '0%';
+    text.innerText = 'Strength: Very Weak';
+    text.style.color = 'var(--accent-red)';
+    return;
+  }
+
+  if (password.length >= 8) score += 25;
+  if (password.length >= 12) score += 15;
+  if (/[A-Z]/.test(password)) score += 20;
+  if (/[0-9]/.test(password)) score += 20;
+  if (/[^A-Za-z0-9]/.test(password)) score += 20;
+
+  bar.style.width = score + '%';
+
+  if (score < 40) {
+    bar.style.background = 'var(--accent-red)';
+    text.innerText = 'Strength: Weak ⚠️';
+    text.style.color = 'var(--accent-red)';
+  } else if (score < 75) {
+    bar.style.background = '#f59e0b';
+    text.innerText = 'Strength: Moderate 🟡';
+    text.style.color = '#f59e0b';
+  } else {
+    bar.style.background = 'var(--accent-green)';
+    text.innerText = 'Strength: Strong 🛡️';
+    text.style.color = 'var(--accent-green)';
+  }
+}
+
+// Mini Terminal Simulator Logic
+function handleTerminalCommand(e) {
+  if (e.key === 'Enter') {
+    const input = document.getElementById('terminal-input');
+    const output = document.getElementById('terminal-output');
+    if (!input || !output) return;
+
+    const cmd = input.value.trim().toLowerCase();
+    let response = '';
+
+    switch(cmd) {
+      case 'help':
+        response = "Available commands:\n- whoami : Displays current user session\n- nmap   : Runs quick target port scan\n- clear  : Clears terminal screen\n- status : Displays hub security system status";
+        break;
+      case 'whoami':
+        const activeSession = localStorage.getItem('cyber_nexus_session');
+        const userName = activeSession ? JSON.parse(activeSession).name : 'Guest Analyst';
+        response = `User: ${userName} (Cyber Nexus Member)`;
+        break;
+      case 'nmap':
+        response = "Starting Nmap 7.94 scan on target (127.0.0.1)...\nPORT     STATE SERVICE\n80/tcp   OPEN  HTTP\n443/tcp  OPEN  HTTPS\n22/tcp   CLOSED SSH\nScan complete: 2 open ports found.";
+        break;
+      case 'status':
+        response = "All Cyber Nexus Firewalls active. Zero-Trust Rules Enforced.";
+        break;
+      case 'clear':
+        output.innerText = "";
+        input.value = "";
+        return;
+      default:
+        response = `Command not recognized: '${cmd}'. Type 'help' for options.`;
+    }
+
+    output.innerText += `\nnexus@security-hub:~$ ${input.value}\n${response}`;
+    input.value = '';
+    output.scrollTop = output.scrollHeight;
+  }
+}
+// ==========================================
+// CERTIFICATE & ADVANCED PHISHING LOGIC
+// ==========================================
+
+// 1. Generate Certificate
+function generateCertificate() {
+  const certBox = document.getElementById('certificate-box');
+  const certName = document.getElementById('cert-user-name');
+
+  const activeSession = localStorage.getItem('cyber_nexus_session');
+  const userName = activeSession ? JSON.parse(activeSession).name : 'Security Analyst';
+
+  if (certName) certName.innerText = userName;
+  if (certBox) {
+    certBox.style.display = 'block';
+    certBox.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// 2. Reset Certificate
+function resetCertificate() {
+  const certBox = document.getElementById('certificate-box');
+  if (certBox) certBox.style.display = 'none';
+}
+
+// 3. Download / Print Certificate Only
+function downloadCertificate() {
+  window.print();
+}
+
+// 4. Advanced Dynamic Phishing Email Analyzer
+function analyzePhishing() {
+  const inputField = document.getElementById('phishing-input');
+  const resultDiv = document.getElementById('phishing-result');
+  const text = inputField.value.trim().toLowerCase();
+
+  if (!text) {
+    resultDiv.innerHTML = `<div style='color: #ff5555; background: rgba(255,85,85,0.1); border: 1px solid #ff5555; padding: 0.8rem; border-radius: 6px;'>
+      ⚠️ <strong>Input Required:</strong> Please paste or type an email body to analyze.
+    </div>`;
+    return;
+  }
+
+  let threatScore = 0;
+  let detectedFlags = [];
+
+  // Urgency & Psychological Pressure Detection
+  if (/(urgent|immediately|24 hours|account suspended|unauthorized access|action required|final notice)/i.test(text)) {
+    threatScore += 30;
+    detectedFlags.push("⚠️ <strong>High Urgency / Pressure Tactics:</strong> Creates false panic to force quick user compliance.");
+  }
+
+  // Suspicious Shorteners / IP Links / Protocol Anomalies
+  if (/(bit\.ly|tinyurl|goo\.gl|http:\/\/|\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})/i.test(text)) {
+    threatScore += 35;
+    detectedFlags.push("⚠️ <strong>Suspicious Links / Obfuscated Domain:</strong> Uses unencrypted HTTP, shortened URLs, or raw IP addresses.");
+  }
+
+  // Credential & Sensitive Data Harvesting
+  if (/(verify your password|enter your ssn|update billing|bank account details|credit card|confirm identity)/i.test(text)) {
+    threatScore += 35;
+    detectedFlags.push("⚠️ <strong>Sensitive Credential Harvesting:</strong> Direct request for passwords, payment details, or personal data.");
+  }
+
+  // Suspicious Greetings / Generic Phrasing
+  if (/(dear customer|dear user|valued client|dear account holder)/i.test(text)) {
+    threatScore += 15;
+    detectedFlags.push("⚠️ <strong>Generic Salutation:</strong> Lacks personalized username/account identification.");
+  }
+
+  // Evaluate Threat Score & Generate Dynamic Output
+  if (threatScore >= 50) {
+    resultDiv.innerHTML = `
+      <div style="color: #ff5555; background: rgba(255, 85, 85, 0.1); border: 1px solid #ff5555; padding: 1rem; border-radius: 6px;">
+        <strong style="font-size: 1.05rem;">🔴 High Risk Phishing Email Detected! (Risk Score: ${threatScore}/100)</strong>
+        <p style="margin: 0.5rem 0 0.8rem 0; font-size: 0.85rem; color: #ffcccc;">Recommendation: Do not click any links or provide credentials. Flag and report immediately.</p>
+        <hr style="border: 0; height: 1px; background: rgba(255,85,85,0.3); margin: 0.5rem 0;">
+        ${detectedFlags.join('<br>')}
+      </div>`;
+  } else if (threatScore > 0) {
+    resultDiv.innerHTML = `
+      <div style="color: #f59e0b; background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; padding: 1rem; border-radius: 6px;">
+        <strong style="font-size: 1.05rem;">🟡 Moderate Suspicion Email (Risk Score: ${threatScore}/100)</strong>
+        <p style="margin: 0.5rem 0 0.8rem 0; font-size: 0.85rem; color: #fde68a;">Exercise caution. Verify the official sender address before interacting.</p>
+        <hr style="border: 0; height: 1px; background: rgba(245, 158, 11, 0.3); margin: 0.5rem 0;">
+        ${detectedFlags.join('<br>')}
+      </div>`;
+  } else {
+    resultDiv.innerHTML = `
+      <div style="color: var(--accent-green); background: rgba(0, 255, 102, 0.1); border: 1px solid var(--accent-green); padding: 1rem; border-radius: 6px;">
+        <strong style="font-size: 1.05rem;">🟢 Low Threat Level Detected (Risk Score: 0/100)</strong>
+        <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: #a7f3d0;">No obvious high-risk social engineering or malicious link indicators were found in this text body.</p>
+      </div>`;
+  }
+}
+
+// 5. Reset Phishing Email Analyzer
+function resetPhishing() {
+  document.getElementById('phishing-input').value = '';
+  document.getElementById('phishing-result').innerHTML = '';
+}
+</script>
+</body>
+</html>
