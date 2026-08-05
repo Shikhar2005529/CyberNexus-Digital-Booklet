@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cybernexus-digital-booklet.onrender.com/sitemap.xml
